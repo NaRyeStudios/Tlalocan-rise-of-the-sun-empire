@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tlalocan — Rise of the Sun Empire</title>
+<style>
+:root{--cream:#f3ead8;--red:#9d392f;--jade:#287d68;--gold:#d7a33d;--water:#3c8290;--deep:#102c24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:70px;background:linear-gradient(90deg,#102c24,#214b3a);display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:3px solid #b45a3f;position:sticky;top:0;z-index:5}
+.brand{font:24px Georgia,serif;letter-spacing:.04em}.brand small{display:block;font:10px system-ui;letter-spacing:.2em;color:#d9bf78;text-transform:uppercase}
+.stats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:#f0e3c7;color:#26352d;border:1px solid #b9b6b0;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700}.pill b{color:#8b342a}
+main{display:grid;grid-template-columns:1fr 310px;min-height:calc(100vh - 70px)}
+.scene{position:relative;min-height:760px;overflow:hidden;background:linear-gradient(#9fca9d 0%,#75a778 34%,#d5c59c 34%,#b78c5f 100%)}
+.sun{position:absolute;right:8%;top:7%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff2b8 0,#e6c26b 45%,transparent 72%)}
+.mountain{position:absolute;bottom:50%;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:250px solid #5f7b69;opacity:.8}
+.m1{left:3%}.m2{left:32%;border-left-width:230px;border-right-width:230px;border-bottom-color:#587362}.m3{right:-3%;border-left-width:210px;border-right-width:210px;border-bottom-color:#6a806c}
+.water{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(#3c8290,#275f6d)}
+.island{position:absolute;left:5%;right:8%;bottom:25%;height:30%;background:#a97b4e;clip-path:polygon(4% 18%,21% 7%,41% 18%,63% 3%,84% 15%,96% 43%,88% 80%,62% 91%,39% 79%,17% 94%,3% 65%)}
+.causeway{position:absolute;left:43%;bottom:0;width:14%;height:47%;background:#d2b47b;transform:skewX(-9deg)}
+.temple{position:absolute;left:37%;bottom:39%;width:27%;height:32%;background:#a98d67;clip-path:polygon(8% 100%,18% 67%,28% 67%,28% 45%,38% 45%,38% 25%,50% 0,62% 25%,62% 45%,72% 45%,72% 67%,82% 67%,92% 100%);filter:drop-shadow(0 12px 8px #1f3b30)}
+.market{position:absolute;left:13%;bottom:35%;display:flex;gap:16px}.stall{width:62px;height:50px;background:#8b4b35;border-top:14px solid #d7a33d;box-shadow:0 7px 0 #663c2d}
+.huts{position:absolute;right:10%;bottom:34%;display:flex;gap:14px;align-items:end}.hut{width:80px;height:62px;background:#9a6948;clip-path:polygon(50% 0,100% 25%,100% 100%,0 100%,0 25%)}
+.trees{position:absolute;left:3%;right:3%;bottom:35%;display:flex;justify-content:space-between}.tree{width:70px;height:70px;border-radius:50%;background:#2e6d46;box-shadow:inset 12px 8px 0 #3f8051}
+.people{position:absolute;left:15%;right:15%;bottom:30%;display:flex;justify-content:space-around}.person{width:9px;height:28px;background:#2b2a24;border-radius:5px;position:relative}.person:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#6f4730;top:-10px;left:-.5px}
+.side{background:#f3ead8;color:#26352d;padding:24px;border-left:1px solid #b9a47a}.side h2{font:24px Georgia,serif;color:#7d3028;margin:0 0 8px}.side p{line-height:1.5}.pulse{margin:18px 0;padding:14px;background:#fffaf0;border:1px solid #d6c6a5;border-radius:12px}.meter{height:9px;background:#ddd1b9;border-radius:99px;overflow:hidden;margin:6px 0 12px}.meter i{display:block;height:100%;background:var(--jade);border-radius:99px}.actions{display:grid;gap:9px}.actions button{border:0;border-radius:10px;padding:12px;background:var(--red);color:white;font-weight:700}.actions button:nth-child(2){background:var(--jade)}.actions button:nth-child(3){background:#5c6b4d}.log{margin-top:18px;padding:12px;background:#26352d;color:var(--cream);border-radius:10px;font-size:13px}
+@media(max-width:900px){main{grid-template-columns:1fr}.side{border-left:0}.scene{min-height:620px}.stats{max-width:55%}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">TLALOCAN<small>Rise of the Sun Empire</small></div>
+<div class="stats">
+<div class="pill">Day <b id="day">12</b></div>
+<div class="pill">Maize <b id="maize">1,240</b></div>
+<div class="pill">Water <b>86%</b></div>
+<div class="pill">Population <b id="pop">328</b></div>
+</div>
+</header>
+<main>
+<section class="scene" aria-label="Tlalocan city scene">
+<div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
+<div class="water"></div><div class="island"></div><div class="causeway"></div><div class="temple"></div>
+<div class="market"><div class="stall"></div><div class="stall"></div><div class="stall"></div></div>
+<div class="huts"><div class="hut"></div><div class="hut"></div><div class="hut"></div></div>
+<div class="trees"><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div></div>
+<div class="people"><div class="person"></div><div class="person"></div><div class="person"></div><div class="person"></div><div class="person"></div></div>
+</section>
+<aside class="side">
+<h2>Central Plaza</h2>
+<p>A living Mesoamerican capital: monumental temple, market activity, residential compounds, causeways, water, and citizens moving through the city.</p>
+<div class="pulse"><strong>City Pulse</strong><p>Housing 74%</p><div class="meter"><i style="width:74%"></i></div><p>Food stores 68%</p><div class="meter"><i style="width:68%"></i></div><p>Prosperity 81%</p><div class="meter"><i style="width:81%"></i></div></div>
+<div class="actions"><button id="hutBtn">Build Commoner Hut</button><button id="gather">Gather Maize</button><button id="advance">Advance Day</button></div>
+<div class="log" id="log">The city wakes beneath the rising sun.</div>
+</aside>
+</main>
+<script>
+const day=document.getElementById('day'),maize=document.getElementById('maize'),pop=document.getElementById('pop'),log=document.getElementById('log');
+document.getElementById('hutBtn').onclick=()=>{pop.textContent=+pop.textContent+4;log.textContent='A new commoner household has settled near the residential compounds.'};
+document.getElementById('gather').onclick=()=>{maize.textContent=(+maize.textContent.replace(/,/g,'')+120).toLocaleString();log.textContent='Workers returned from the chinampa fields with fresh maize.'};
+document.getElementById('advance').onclick=()=>{day.textContent=+day.textContent+1;log.textContent='A new day begins. The city wakes beneath the rising sun.'};
+</script>
+</body>
+</html>
