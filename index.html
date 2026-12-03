@@ -94,19 +94,68 @@ function person(x,y,k,t,flip,walk){const sk=pick(SK),hair='#1c1210',k2=t==='chil
  else if(t==='woman'||t==='child')b=body+`<path d="M-6 -47 L6 -47 L5 -31 L-5 -31Z" fill="${pick([PAL.cotton,'#d9b87a'])}"/><rect x="-5" y="-42" width="10" height="2" fill="${PAL.madder}"/>`+skirt(pick([PAL.indigo,PAL.madder,PAL.turq]))+hd+`<path d="M-3 -52 Q-6 -40 -4 -34" stroke="${hair}" stroke-width="2.4" fill="none"/>`;
  else if(t==='artisan')b=body+cloth(PAL.ochre,PAL.cotton)+hd+`<rect x="-9" y="-46" width="5" height="14" fill="#8a5a30"/>`;
  else if(t==='noble')b=body+cloth(PAL.cotton,PAL.turq)+`<path d="M-6 -47 L6 -47 L9 -26 L-9 -26 L-6 -38Z" fill="${PAL.turq}" opacity=".9"/><circle cx="0" cy="-46" r="4.5" fill="none" stroke="#e0b030" stroke-width="1.6"/>`+hd+`<path d="M-4 -58 Q-6 -70 -2 -66 Q0 -74 2 -66 Q6 -70 4 -58Z" fill="#2fb08a"/><circle cx="-4.6" cy="-53" r="1.4" fill="#e0b030"/>`;
+ else if(t==='porter')b=body+cloth(PAL.cotton,PAL.cotton)+hd+`<rect x="-12" y="-52" width="9" height="16" rx="2" fill="#8a5a30"/><ellipse cx="-7.5" cy="-52" rx="4.5" ry="2" fill="#e8b830"/><line x1="-4" y1="-50" x2="0" y2="-54" stroke="#6a4a30"/>`;
  else if(t==='priest')b=`<path d="M-6 -47 L6 -47 L8 -6 L-8 -6Z" fill="${PAL.char}"/><rect x="-1" y="-47" width="2" height="40" fill="${PAL.madder}"/>`+`<circle cx="0" cy="-53" r="4.4" fill="#3a2a22"/><path d="M-4.8 -53 Q0 -62 4.8 -53 L4 -40 L-4 -40Z" fill="${hair}"/>`+`<circle cx="11" cy="-28" r="3" fill="#6a4a30"/><circle class="smoke" cx="11" cy="-33" r="2" fill="#ddd"/>`;
  else if(t==='warrior')b=`<path d="M-6.5 -47 L6.5 -47 L6 -28 L-6 -28Z" fill="${pick(['#c98a2b','#b8382a'])}"/><path d="M-6.5 -40 L6.5 -40" stroke="#6a3a1a" stroke-width="1"/>`+cloth(PAL.cotton,'none')+hd+`<path d="M-4 -58 Q-9 -76 -1 -68 Q0 -80 3 -68 Q9 -76 4 -58Z" fill="${pick(['#d83a2a','#2fb08a'])}"/><circle cx="-12" cy="-36" r="10" fill="#c98a2b" stroke="#6a3a1a" stroke-width="1.5"/><circle cx="-12" cy="-36" r="4" fill="#b8382a"/><line x1="12" y1="-62" x2="12" y2="-12" stroke="#4a3322" stroke-width="1.6"/><polygon points="10,-62 14,-62 12,-70" fill="#333"/>`;
- return `<g transform="translate(${x} ${y})"><g ${walk?`class="walk" style="--dx:${flip*rr(60,160)*k}px;--t:${rr(14,26)}s"`:''}><g transform="scale(${k*k2*flip} ${k*k2})"><g class="bob" style="animation-delay:${-rr(0,.5)}s">${legs}${arms}${b}</g></g></g></g>`}
+ return `<g transform="translate(${x} ${y})"><g ${walk?`class="walk" style="--dx:${flip*rr(60,160)*k}px;--t:${rr(14,26)}s"`:''}><ellipse cx="${-4*k}" rx="${9*k*k2}" ry="${2.4*k*k2}" fill="#000" opacity=".3"/><g transform="scale(${k*k2*flip} ${k*k2})"><g class="bob" style="animation-delay:${-rr(0,.5)}s">${legs}${arms}${b}</g></g></g></g>`}
 const TY=['commoner','woman','artisan','noble','priest','warrior','child'];
-let pp='';
-for(let i=0;i<30;i++){const y=rr(655,890),k=(y-520)/230;pp+=person(rr(80,1520),y,k*.85+.25,pick(TY),R()<.5?1:-1,R()<.7)}
-pp+=person(800,642,.5,'priest',1,0)+person(770,640,.5,'warrior',1,0)+person(835,640,.5,'warrior',-1,0);
-for(let i=0;i<14;i++)pp+=person(rr(740,860),rr(645,700),rr(.5,.8),pick(TY),R()<.5?1:-1,1);
-add('ppl',pp);
+
 
 /* LIGHT + ATMOSPHERE */
 add('fx',[300,520,760,1000].map((x,i)=>`<polygon points="${x},0 ${x+90},0 ${x-200+i*40},900 ${x-420+i*40},900" fill="url(#ray)" opacity=".5" style="mix-blend-mode:screen"/>`).join('')+`<rect y="430" width="1600" height="470" fill="#ffb060" opacity=".07"/><rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#grain)" opacity=".5"/>`);
 
 /* Scene reacts to Build Hut: new house + new family appear (hook for future systems) */
 document.getElementById('hut').addEventListener('click',()=>{add('city',house(rr(200,1380),rr(628,642),rr(60,90),rr(40,55),true));add('ppl',person(rr(300,1300),rr(650,700),.7,pick(['commoner','woman','child']),1,1))});
+</script>
+<script>
+/* ===== PASS 2: painterly texture, reflections, depth-sorted crowds, day/night cycle ===== */
+const $$=id=>document.getElementById(id);
+document.head.insertAdjacentHTML('beforeend','<style>.wave{transform-box:fill-box;transform-origin:0 0;animation:wv 2.2s ease-in-out infinite alternate}@keyframes wv{to{transform:skewY(7deg) scaleX(.93)}}.fly{animation:fl linear infinite}@keyframes fl{from{transform:translateX(-120px)}to{transform:translateX(1750px)}}.flap{animation:fp .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fp{to{transform:scaleY(.4)}}#tint{transition:all 2.5s}#glow{transition:opacity 2.5s}.fk{animation:flk .25s infinite alternate}@keyframes flk{to{opacity:.7}}</style>');
+document.querySelector('defs').insertAdjacentHTML('beforeend',`
+<filter id="paint" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4"/></filter>
+<filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .22" numOctaves="3" seed="8" result="n"/><feDiffuseLighting in="n" surfaceScale="3" lighting-color="#fff"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting></filter>
+<filter id="ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".004 .09" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="22"/><feGaussianBlur stdDeviation="1.5"/></filter>
+<filter id="blurS"><feGaussianBlur stdDeviation="2.5"/></filter>
+<radialGradient id="fire"><stop offset="0" stop-color="#ffd070"/><stop offset=".4" stop-color="#ff8a30" stop-opacity=".6"/><stop offset="1" stop-color="#ff6a20" stop-opacity="0"/></radialGradient>
+<linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="fadeM"><rect x="0" y="650" width="1600" height="250" fill="url(#fadeG)"/></mask>`);
+['back','city','chin'].forEach(i=>$$(i).setAttribute('filter','url(#paint)'));   // hand-painted edge wobble
+$$('lake').insertAdjacentHTML('beforeend',`<g mask="url(#fadeM)" opacity=".4"><g filter="url(#ripple)"><use href="#city" transform="translate(0 1300) scale(1 -1)"/></g></g>`);  // city reflected in the lake
+
+/* shoreline plazas so the market stands on land */
+let o='';
+add('mid',`<path d="M0 815 Q300 790 560 845 L520 900 L0 900Z" fill="#c4a876"/><path d="M1600 815 Q1300 790 1040 845 L1080 900 L1600 900Z" fill="#c4a876"/><path d="M0 815 Q300 790 560 845" stroke="#6e5434" stroke-width="6" fill="none"/><path d="M1600 815 Q1300 790 1040 845" stroke="#6e5434" stroke-width="6" fill="none"/>`+Array.from({length:160},()=>{const l=R()<.5,x=l?rr(0,520):rr(1080,1600),y=rr(835,898);return `<ellipse cx="${x}" cy="${y}" rx="${rr(5,14)}" ry="${rr(2,5)}" fill="${pick(['#b39a68','#d6bf90','#a58660'])}" opacity=".7"/>`}).join(''));
+
+/* temple detail: carved tier panels, feathered-serpent heads, banners, night fires */
+for(let i=0;i<5;i++){const th=44,y=590-th*i,cw=340*Math.pow(.84,i),x0=800-cw/2;for(const sd of[-1,1]){const w=cw/2-48;if(w<8)continue;const x=sd<0?x0+6:842;o+=`<rect x="${x}" y="${y-th+9}" width="${w}" height="${th-18}" fill="#7d6240" opacity=".35"/><rect x="${x+3}" y="${y-th+12}" width="${w-6}" height="${th-24}" fill="none" stroke="#f1dfb4" stroke-width="1.2" opacity=".5"/>`;for(let j=0;j<w/14;j++)o+=`<rect x="${x+8+j*14}" y="${y-th*.5-3}" width="6" height="6" fill="${j%2?'#b8382a':'#2f6f9a'}" opacity=".55"/>`}}
+const serp=sd=>`<g transform="translate(${800+sd*54} 592) scale(${sd} 1)"><path d="M-26 0 Q-36 -24 -8 -30 Q14 -30 18 -12 L14 0Z" fill="#a98a5c"/><path d="M-26 0 Q-36 -24 -8 -30" fill="none" stroke="#f1dfb4" stroke-width="1.5"/><circle cx="-4" cy="-18" r="3.2" fill="#2a1a10"/><path d="M-22 -4 l4 7 l4 -7 l4 7 l4 -7" fill="#f6f0dc"/></g>`;
+o+=serp(-1)+serp(1);
+[590,680,920,1010].forEach((x,i)=>{o+=`<line x1="${x}" x2="${x}" y1="${520+i%2*20}" y2="640" stroke="#4a3322" stroke-width="2"/><path class="wave" d="M${x} ${524+i%2*20} h26 v34 h-26z" fill="${['#f4f0e0','#b8382a','#2f9e9a','#f4f0e0'][i]}"/>`});
+o+=`<g id="glow" opacity="0">`+[[742,352,34],[858,352,34],[700,648,22],[900,648,22],[560,655,18],[1040,655,18]].map(g=>`<circle class="fk" cx="${g[0]}" cy="${g[1]}" r="${g[2]*2.2}" fill="url(#fire)"/>`).join('')+`</g>`;
+add('city',o);
+
+/* birds + stars */
+add('sky',Array.from({length:6},()=>`<g class="fly" style="animation-duration:${rr(40,70)}s;animation-delay:${-rr(0,60)}s"><path class="flap" d="M0 ${rr(90,230)} q8 -9 16 0 q8 -9 16 0" fill="none" stroke="#2a1a10" stroke-width="1.6"/></g>`).join('')+`<g id="stars" opacity="0" style="transition:opacity 2.5s">`+Array.from({length:50},()=>`<circle cx="${rr(0,1600)}" cy="${rr(0,330)}" r="${rr(.6,1.8)}" fill="#fff"/>`).join('')+`</g>`);
+
+/* crowds: depth-sorted by y so nearer people overlap farther ones */
+const TY2=['commoner','woman','artisan','noble','priest','warrior','child','porter','porter','woman','commoner'];
+const kf=y=>Math.max(.3,(y-520)/230*.85+.25),P=[],put=(x,y,t,f,w)=>P.push([y,person(x,y,kf(y),t,f,w)]);
+[[150,850],[380,830],[1230,845],[1460,830]].forEach(([sx,sy])=>{for(let i=0;i<9;i++)put(sx+rr(-80,80),Math.min(895,sy+rr(4,48)),pick(TY2),R()<.5?1:-1,R()<.35)});
+for(let i=0;i<28;i++){const y=rr(655,890),l=740-(y-640)*.846,r=860+(y-640)*.846;put(rr(l+12,r-12),y,pick(TY2),R()<.5?1:-1,R()<.8)}
+for(let i=0;i<9;i++)put(800+rr(-14,14),586-i*21,i%3?'priest':'noble',1,0);
+put(780,646,'warrior',1,0);put(820,646,'warrior',-1,0);
+P.sort((a,b)=>a[0]-b[0]);add('ppl',P.map(p=>p[1]).join(''));
+
+/* foreground agave leaves (depth of field), brush texture, light tint */
+const leaf=(a,s)=>`<path transform="rotate(${a}) scale(${s})" d="M0 0 Q34 -70 0 -170 Q-34 -70 0 0Z" fill="#1f4a2a"/><path transform="rotate(${a}) scale(${s})" d="M0 0 L0 -170" stroke="#5a9a4a" stroke-width="2" opacity=".6"/>`;
+add('fx',`<g filter="url(#blurS)"><g transform="translate(30 910) scale(1.5)">${[-70,-40,-12,15,45,70].map((a,i)=>leaf(a,.8+i%3*.15)).join('')}</g><g transform="translate(1570 910) scale(1.5)">${[-70,-45,-18,10,38,66].map((a,i)=>leaf(a,.85+i%2*.2)).join('')}</g></g><rect width="1600" height="900" filter="url(#brush)" style="mix-blend-mode:overlay" opacity=".3"/><rect id="tint" width="1600" height="900" fill="#fff" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/>`);
+
+/* day/night cycle: each "Advance Day" moves the sun and light (hook for weather/festivals later) */
+const sun=document.querySelector('#sky circle');sun.style.transition='transform 2.5s';
+const PH=[['#ff9a5a',.3,300,400,0],['#fff',0,560,260,0],['#fff',0,820,140,0],['#ffc27a',.14,1080,250,0],['#d8502a',.38,1320,400,.5],['#0c1642',.58,1180,560,1],['#0c1642',.5,1180,560,1]];
+function setPhase(d){const p=PH[((d%7)+7)%7];const t=$$('tint');t.setAttribute('fill',p[0]);t.setAttribute('opacity',p[1]);sun.style.transform=`translate(${p[2]-1180}px,${p[3]-300}px)`;$$('glow').setAttribute('opacity',p[4]);$$('stars').setAttribute('opacity',p[4]>.9?1:0)}
+setPhase(1);
+$$('advance').addEventListener('click',()=>setPhase(+day.textContent));
+$$('gather').addEventListener('click',()=>{for(let i=0;i<2;i++){const y=rr(700,860),l=740-(y-640)*.846,r=860+(y-640)*.846;add('ppl',person(rr(l+12,r-12),y,kf(y),'porter',R()<.5?1:-1,1))}});
+
 </script></body></html>
