@@ -1,65 +1,112 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tlalocan — Rise of the Sun Empire</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tlalocan: Rise of the Sun Empire</title>
 <style>
-:root{--cream:#f3ead8;--red:#9d392f;--jade:#287d68;--gold:#d7a33d;--water:#3c8290;--deep:#102c24}
-*{box-sizing:border-box}
-body{margin:0;background:var(--deep);color:var(--cream);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{height:70px;background:linear-gradient(90deg,#102c24,#214b3a);display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:3px solid #b45a3f;position:sticky;top:0;z-index:5}
-.brand{font:24px Georgia,serif;letter-spacing:.04em}.brand small{display:block;font:10px system-ui;letter-spacing:.2em;color:#d9bf78;text-transform:uppercase}
-.stats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:#f0e3c7;color:#26352d;border:1px solid #b9b6b0;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700}.pill b{color:#8b342a}
-main{display:grid;grid-template-columns:1fr 310px;min-height:calc(100vh - 70px)}
-.scene{position:relative;min-height:760px;overflow:hidden;background:linear-gradient(#9fca9d 0%,#75a778 34%,#d5c59c 34%,#b78c5f 100%)}
-.sun{position:absolute;right:8%;top:7%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff2b8 0,#e6c26b 45%,transparent 72%)}
-.mountain{position:absolute;bottom:50%;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:250px solid #5f7b69;opacity:.8}
-.m1{left:3%}.m2{left:32%;border-left-width:230px;border-right-width:230px;border-bottom-color:#587362}.m3{right:-3%;border-left-width:210px;border-right-width:210px;border-bottom-color:#6a806c}
-.water{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(#3c8290,#275f6d)}
-.island{position:absolute;left:5%;right:8%;bottom:25%;height:30%;background:#a97b4e;clip-path:polygon(4% 18%,21% 7%,41% 18%,63% 3%,84% 15%,96% 43%,88% 80%,62% 91%,39% 79%,17% 94%,3% 65%)}
-.causeway{position:absolute;left:43%;bottom:0;width:14%;height:47%;background:#d2b47b;transform:skewX(-9deg)}
-.temple{position:absolute;left:37%;bottom:39%;width:27%;height:32%;background:#a98d67;clip-path:polygon(8% 100%,18% 67%,28% 67%,28% 45%,38% 45%,38% 25%,50% 0,62% 25%,62% 45%,72% 45%,72% 67%,82% 67%,92% 100%);filter:drop-shadow(0 12px 8px #1f3b30)}
-.market{position:absolute;left:13%;bottom:35%;display:flex;gap:16px}.stall{width:62px;height:50px;background:#8b4b35;border-top:14px solid #d7a33d;box-shadow:0 7px 0 #663c2d}
-.huts{position:absolute;right:10%;bottom:34%;display:flex;gap:14px;align-items:end}.hut{width:80px;height:62px;background:#9a6948;clip-path:polygon(50% 0,100% 25%,100% 100%,0 100%,0 25%)}
-.trees{position:absolute;left:3%;right:3%;bottom:35%;display:flex;justify-content:space-between}.tree{width:70px;height:70px;border-radius:50%;background:#2e6d46;box-shadow:inset 12px 8px 0 #3f8051}
-.people{position:absolute;left:15%;right:15%;bottom:30%;display:flex;justify-content:space-around}.person{width:9px;height:28px;background:#2b2a24;border-radius:5px;position:relative}.person:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#6f4730;top:-10px;left:-.5px}
-.side{background:#f3ead8;color:#26352d;padding:24px;border-left:1px solid #b9a47a}.side h2{font:24px Georgia,serif;color:#7d3028;margin:0 0 8px}.side p{line-height:1.5}.pulse{margin:18px 0;padding:14px;background:#fffaf0;border:1px solid #d6c6a5;border-radius:12px}.meter{height:9px;background:#ddd1b9;border-radius:99px;overflow:hidden;margin:6px 0 12px}.meter i{display:block;height:100%;background:var(--jade);border-radius:99px}.actions{display:grid;gap:9px}.actions button{border:0;border-radius:10px;padding:12px;background:var(--red);color:white;font-weight:700}.actions button:nth-child(2){background:var(--jade)}.actions button:nth-child(3){background:#5c6b4d}.log{margin-top:18px;padding:12px;background:#26352d;color:var(--cream);border-radius:10px;font-size:13px}
-@media(max-width:900px){main{grid-template-columns:1fr}.side{border-left:0}.scene{min-height:620px}.stats{max-width:55%}}
-</style>
-</head>
-<body>
-<header>
-<div class="brand">TLALOCAN<small>Rise of the Sun Empire</small></div>
-<div class="stats">
-<div class="pill">Day <b id="day">12</b></div>
-<div class="pill">Maize <b id="maize">1,240</b></div>
-<div class="pill">Water <b>86%</b></div>
-<div class="pill">Population <b id="pop">328</b></div>
-</div>
-</header>
-<main>
-<section class="scene" aria-label="Tlalocan city scene">
-<div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
-<div class="water"></div><div class="island"></div><div class="causeway"></div><div class="temple"></div>
-<div class="market"><div class="stall"></div><div class="stall"></div><div class="stall"></div></div>
-<div class="huts"><div class="hut"></div><div class="hut"></div><div class="hut"></div></div>
-<div class="trees"><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div></div>
-<div class="people"><div class="person"></div><div class="person"></div><div class="person"></div><div class="person"></div><div class="person"></div></div>
-</section>
-<aside class="side">
-<h2>Central Plaza</h2>
-<p>A living Mesoamerican capital: monumental temple, market activity, residential compounds, causeways, water, and citizens moving through the city.</p>
-<div class="pulse"><strong>City Pulse</strong><p>Housing 74%</p><div class="meter"><i style="width:74%"></i></div><p>Food stores 68%</p><div class="meter"><i style="width:68%"></i></div><p>Prosperity 81%</p><div class="meter"><i style="width:81%"></i></div></div>
-<div class="actions"><button id="hutBtn">Build Commoner Hut</button><button id="gather">Gather Maize</button><button id="advance">Advance Day</button></div>
-<div class="log" id="log">The city wakes beneath the rising sun.</div>
-</aside>
-</main>
+*{box-sizing:border-box}body{margin:0;background:#1a0f08;color:#f4e6c8;font-family:Georgia,serif;overflow:hidden}
+main{position:relative;height:100vh}#scene{width:100%;height:100%;display:block}
+.hud{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;gap:18px;padding:10px 14px;background:linear-gradient(#1a0f08cc,transparent);flex-wrap:wrap;font-size:14px}.hud b{color:#e0a43a}
+.panel{position:absolute;right:12px;bottom:12px;width:min(330px,calc(100% - 24px));max-height:52vh;overflow:auto;z-index:3;background:#1a0f08dd;border:1px solid #e0a43a66;border-radius:10px;padding:12px;font-size:13px}
+.panel h2{margin:0 0 6px;font-size:17px;color:#e0a43a}.panel p{margin:0 0 8px;opacity:.85}.section{margin-top:8px}
+.row{display:flex;justify-content:space-between;margin-top:4px}.bar{height:6px;background:#0007;border-radius:3px}.bar i{display:block;height:100%;background:#e0a43a;border-radius:3px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}button{background:#7a2e1c;color:#f4e6c8;border:1px solid #e0a43a88;border-radius:6px;padding:8px 10px;font:inherit;cursor:pointer}button:active{background:#a23a2a}
+.log{margin-top:4px;opacity:.9}
+.walk{animation:walk var(--t,14s) linear infinite alternate}@keyframes walk{to{transform:translateX(var(--dx,60px))}}
+.bob{animation:bob .5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-1.2px)}}
+.l1,.l2{transform-box:fill-box;transform-origin:50% 0;animation:sw .5s ease-in-out infinite alternate}.l2{animation-direction:alternate-reverse}@keyframes sw{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.canoe{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(90px)}}
+.smoke{animation:rise 6s linear infinite}@keyframes rise{from{transform:translateY(0);opacity:.5}to{transform:translateY(-60px) scale(2);opacity:0}}
+.shim{animation:shim 3s ease-in-out infinite alternate}@keyframes shim{from{opacity:.1}to{opacity:.5}}
+</style></head><body><main>
+<div class="hud"><span>Day <b id="day">1</b></span><span>Maize <b id="maize">1,200</b></span><span>Water <b id="water">860</b></span><span>Population <b id="pop">120</b></span></div>
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a78bd"/><stop offset=".55" stop-color="#9cc0d8"/><stop offset="1" stop-color="#f4dcaa"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c9c8"/><stop offset=".4" stop-color="#3f8590"/><stop offset="1" stop-color="#17434e"/></linearGradient>
+<linearGradient id="stoneL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd9ad"/><stop offset="1" stop-color="#c3a674"/></linearGradient>
+<linearGradient id="stoneD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a5c"/><stop offset="1" stop-color="#75593a"/></linearGradient>
+<linearGradient id="vol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a86a6"/><stop offset="1" stop-color="#b7b3c0"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff2c0"/><stop offset=".3" stop-color="#ffe08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0a02" stop-opacity=".55"/></radialGradient>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dcaa" stop-opacity="0"/><stop offset=".5" stop-color="#f4dcaa" stop-opacity=".55"/><stop offset="1" stop-color="#f4dcaa" stop-opacity="0"/></linearGradient>
+<linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c0" stop-opacity=".35"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .22 0"/></filter>
+</defs>
+<g id="sky"></g><g id="far"></g><g id="lake"></g><g id="back"></g><g id="city"></g><g id="chin"></g><g id="mid"></g><g id="fore"></g><g id="ppl"></g><g id="fx"></g>
+</svg>
+<aside class="panel"><h2>Central Plaza</h2><p>A living Mexica-inspired capital: twin-shrine temple, market activity, residential compounds, causeways, chinampas, and citizens moving through the city.</p><div class="section"><strong>City Pulse</strong><div class="row"><span>Housing</span><b>74%</b></div><div class="bar"><i style="width:74%"></i></div><div class="row"><span>Food stores</span><b>68%</b></div><div class="bar"><i style="width:68%"></i></div><div class="row"><span>Prosperity</span><b>81%</b></div><div class="bar"><i style="width:81%"></i></div></div><div class="section"><strong>Build</strong><div class="actions"><button id="hut">Build Commoner Hut</button><button id="gather">Gather Maize</button><button id="advance">Advance Day</button></div></div><div class="section"><strong>City Log</strong><div class="log" id="log">The plaza is active. Merchants are opening their stalls while workers prepare the day's maize harvest.</div></div></aside></main>
 <script>
-const day=document.getElementById('day'),maize=document.getElementById('maize'),pop=document.getElementById('pop'),log=document.getElementById('log');
-document.getElementById('hutBtn').onclick=()=>{pop.textContent=+pop.textContent+4;log.textContent='A new commoner household has settled near the residential compounds.'};
-document.getElementById('gather').onclick=()=>{maize.textContent=(+maize.textContent.replace(/,/g,'')+120).toLocaleString();log.textContent='Workers returned from the chinampa fields with fresh maize.'};
-document.getElementById('advance').onclick=()=>{day.textContent=+day.textContent+1;log.textContent='A new day begins. The city wakes beneath the rising sun.'};
-</script>
-</body>
-</html>
+/* ===== GAME LOGIC (unchanged from your prototype) ===== */
+const day=document.getElementById('day'),maize=document.getElementById('maize'),pop=document.getElementById('pop'),log=document.getElementById('log');document.getElementById('hut').onclick=()=>{pop.textContent=+pop.textContent+4;log.textContent='A new commoner household has settled near the residential compounds.'};document.getElementById('gather').onclick=()=>{maize.textContent=(+maize.textContent.replace(/,/g,'')+120).toLocaleString();log.textContent='Workers returned from the chinampa fields with fresh maize.'};document.getElementById('advance').onclick=()=>{day.textContent=+day.textContent+1;log.textContent='A new day begins. The city wakes beneath the rising sun.'};
+
+/* ===== SCENE: layered procedural art. Each builder is a reusable "asset" function. ===== */
+let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a),pick=a=>a[R()*a.length|0];
+const add=(id,h)=>document.getElementById(id).insertAdjacentHTML('beforeend',h);
+const PAL={cotton:'#eadfc6',madder:'#a23a2a',indigo:'#2d4a7a',turq:'#2f9e9a',ochre:'#c98a2b',char:'#231d1b',green:'#3f7a3a'};
+const SK=['#a8683c','#9a5a32','#b97a4a','#8a4f2c'];
+
+/* SKY + FAR */
+add('sky',`<rect width="1600" height="430" fill="url(#sky)"/><circle cx="1180" cy="300" r="260" fill="url(#sun)"/>`+Array.from({length:9},()=>`<ellipse cx="${rr(0,1600)}" cy="${rr(60,250)}" rx="${rr(90,220)}" ry="${rr(14,30)}" fill="#fff" opacity="${rr(.35,.7)}" filter="url(#blur)"/>`).join(''));
+function ridge(y,a,c,o,n){let p=`M0 430 L0 ${y}`;for(let i=1;i<=n;i++)p+=` Q${(i-.5)*1600/n} ${y-rr(a*.4,a)} ${i*1600/n} ${y-rr(0,a*.4)}`;return `<path d="${p} L1600 430Z" fill="${c}" opacity="${o}"/>`}
+add('far',ridge(350,70,'#8c9ab8',.7,7)+`<path d="M980 430 C1060 390 1120 310 1155 250 L1195 244 C1230 310 1290 390 1420 430Z" fill="url(#vol)"/><path d="M1135 280 L1155 250 L1195 244 L1214 284 L1192 270 L1172 288 L1155 274Z" fill="#f6f2ee"/>`+ridge(385,45,'#6f8a82',.85,9)+ridge(410,25,'#587a62',.95,12));
+add('lake',`<rect y="405" width="1600" height="495" fill="url(#lake)"/>`+Array.from({length:40},()=>{const y=rr(430,880),k=(y-400)/500;return `<line class="shim" style="animation-delay:${rr(0,3)}s" x1="${rr(0,1500)}" x2="${rr(60,200)*k+rr(0,1500)}" y1="${y}" y2="${y}" stroke="#fff" stroke-width="${1+k*2}"/>`}).join('')+`<rect y="395" width="1600" height="60" fill="url(#haze)"/>`);
+
+/* ARCHITECTURE */
+function shrine(x,y,w,h,col){return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="#e8dcc0"/><rect x="${x}" y="${y-h}" width="${w}" height="${h*.2}" fill="${col}"/><rect x="${x+w*.33}" y="${y-h*.6}" width="${w*.34}" height="${h*.6}" fill="#2a1a10"/><rect x="${x-3}" y="${y-h-8}" width="${w+6}" height="9" fill="#b89a6c"/>`+[0,1,2,3].map(i=>`<rect x="${x+w*(.04+i*.25)}" y="${y-h-18}" width="${w*.12}" height="10" fill="${col}"/>`).join('')}
+function pyr(cx,by,w,n,th,twin){let o='',y=by,cw=w;const d=th*.55;
+ for(let i=0;i<n;i++){const x=cx-cw/2;o+=`<polygon points="${x+cw},${y} ${x+cw+d},${y-d*.4} ${x+cw+d},${y-th-d*.4} ${x+cw},${y-th}" fill="url(#stoneD)"/><rect x="${x}" y="${y-th}" width="${cw}" height="${th}" fill="url(#stoneL)"/><line x1="${x+4}" x2="${x+cw-4}" y1="${y-th*.5}" y2="${y-th*.5}" stroke="#8a6a44" stroke-width="${th*.2}" stroke-dasharray="${th*.3} ${th*.2}" opacity=".55"/><rect x="${x}" y="${y-th}" width="${cw}" height="3" fill="#fff3d0" opacity=".55"/>`;y-=th;cw*=.84}
+ const sb=w*.2,st=cw*.45,top=y;o+=`<polygon points="${cx-sb/2},${by} ${cx+sb/2},${by} ${cx+st/2},${top} ${cx-st/2},${top}" fill="#b89a6c"/>`;
+ for(let i=1;i<n*4;i++){const yy=by-(by-top)*i/(n*4);o+=`<line x1="${cx-(sb+(st-sb)*i/(n*4))/2}" x2="${cx+(sb+(st-sb)*i/(n*4))/2}" y1="${yy}" y2="${yy}" stroke="#6e5434" stroke-width="1.2" opacity=".7"/>`}
+ o+=`<polygon points="${cx-sb/2-8},${by} ${cx-sb/2},${by} ${cx-st/2},${top} ${cx-st/2-5},${top}" fill="#8a6a44"/><polygon points="${cx+sb/2},${by} ${cx+sb/2+8},${by} ${cx+st/2+5},${top} ${cx+st/2},${top}" fill="#75593a"/>`;
+ const sw=cw*.46;o+=twin?shrine(cx-cw*.48,top,sw,th*1.5,'#2f6f9a')+shrine(cx+cw*.02,top,sw,th*1.5,'#b8382a'):shrine(cx-sw/2,top,sw,th*1.4,'#b8382a');
+ return `<g>${o}</g>`}
+function house(x,y,w,h,flag){const c=pick(['#e4d6b8','#d8c49c','#e9dcc4','#cfae82']),e=h*.2;return `<g><polygon points="${x+w},${y-e} ${x+w+h*.35},${y-e*2} ${x+w+h*.35},${y-h-e*2} ${x+w},${y-h}" fill="#a58660"/><rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}"/><rect x="${x-2}" y="${y-h-3}" width="${w+4}" height="5" fill="#b89a6c"/><rect x="${x+w*.4}" y="${y-h*.55}" width="${w*.2}" height="${h*.55}" fill="#2a1a10"/>${R()<.5?`<rect x="${x+w*.1}" y="${y-h*.7}" width="${w*.16}" height="${h*.2}" fill="#6a4a30"/>`:''}${flag?`<rect x="${x}" y="${y-h*.9}" width="${w}" height="${h*.1}" fill="${pick([PAL.madder,PAL.turq,PAL.ochre])}" opacity=".8"/>`:''}</g>`}
+function tree(x,y,s){return `<rect x="${x-2*s}" y="${y-30*s}" width="${4*s}" height="${30*s}" fill="#4a3322"/>`+[['#2f6a30',0,-38,18],['#3f7a3a',-10,-32,14],['#4f8a42',9,-34,13]].map(c=>`<ellipse cx="${x+c[1]*s}" cy="${y+c[2]*s}" rx="${c[3]*s}" ry="${c[3]*s*.8}" fill="${c[0]}"/>`).join('')}
+
+/* CITY ISLAND */
+add('back',`<path d="M170 650 Q260 485 800 480 Q1340 485 1430 650Z" fill="#8f8156"/><rect x="170" y="640" width="1260" height="22" fill="url(#stoneD)"/>`);
+let h='';for(let x=250;x<1350;x+=rr(55,80)){if(x>600&&x<1010)continue;h+=house(x,rr(520,545),rr(40,70),rr(26,40),R()<.4)}
+add('city',h+pyr(450,580,150,3,30,false)+pyr(1160,580,150,3,30,false));
+add('city',pyr(800,590,340,5,44,true));
+h='';for(let x=190;x<1380;x+=rr(75,105)){if(x>670&&x<930)continue;h+=house(x,rr(628,642),rr(60,95),rr(40,58),R()<.5)+(R()<.35?tree(x+rr(70,100),640,rr(.8,1.2)):'')}
+add('city',`<polygon points="740,640 860,640 1080,900 520,900" fill="#cdb98f"/><polygon points="740,640 755,640 560,900 520,900" fill="#6e5434"/><polygon points="845,640 860,640 1080,900 1040,900" fill="#6e5434"/>`+h);
+add('fx',`<g fill="#ddd">`+[740,860].map(x=>`<circle class="smoke" cx="${x}" cy="262" r="8"/>`).join('')+`</g>`);
+
+/* CHINAMPAS (perspective plots, flowers, ahuejote trees) */
+h='';for(let i=0;i<13;i++){const y=670+i*18,k=(y-420)/480;for(const side of[-1,1]){const w=rr(130,230)*k*1.4,hh=26*k,x=side<0?rr(10,600-w*.6):rr(1000,1590-w);h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#4a3322"/><rect x="${x+2}" y="${y-hh*.5}" width="${w-4}" height="${hh*.8}" fill="${pick(['#4f8a3a','#6a9a3a','#3f7a3a'])}"/>`;for(let j=0;j<w/(9*k);j++)h+=`<circle cx="${x+rr(4,w-4)}" cy="${y-hh*.2+rr(-hh*.2,hh*.3)}" r="${rr(2,4.5)*k}" fill="${pick(['#e8832a','#c8302a','#e85a8a','#f4f0e0','#f0b400'])}"/>`;if(R()<.3)h+=tree(x+rr(8,w-8),y,k*1.4)}}
+add('chin',h);
+
+/* CANOES */
+add('mid',[[230,700,1],[1250,735,1.15],[420,820,1.4]].map(c=>`<g class="canoe" style="animation-delay:${-c[0]/50}s"><g transform="translate(${c[0]} ${c[1]}) scale(${c[2]})"><path d="M-40 0 Q0 14 40 0 L34 -6 L-34 -6Z" fill="#6a4a30"/><ellipse cx="0" cy="3" rx="40" ry="3" fill="#fff" opacity=".25"/><rect x="-14" y="-12" width="10" height="7" fill="#c98a2b"/></g></g>`).join(''));
+
+/* MARKET (foreground stalls) */
+function stall(x,y,k,c){let o=`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-44" y="-70" width="3" height="70" fill="#4a3322"/><rect x="41" y="-70" width="3" height="70" fill="#4a3322"/><polygon points="-52,-66 52,-66 44,-84 -44,-84" fill="${c}"/>`+[-36,-12,12,36].map(a=>`<polygon points="${a-6},-66 ${a+6},-66 ${a+4},-84 ${a-4},-84" fill="#eadfc6" opacity=".6"/>`).join('')+`<rect x="-46" y="-26" width="92" height="26" fill="#6a4a30"/>`;
+ [-26,0,26].forEach((a,i)=>{o+=`<ellipse cx="${a}" cy="-28" rx="13" ry="7" fill="#8a5a30"/><ellipse cx="${a}" cy="-31" rx="12" ry="5" fill="${['#e8b830','#c8302a','#4f8a3a'][i]}"/>`});return o+'</g>'}
+add('fore',stall(150,850,1.5,PAL.madder)+stall(380,830,1.3,PAL.turq)+stall(1230,845,1.5,PAL.ochre)+stall(1460,830,1.3,PAL.indigo)+`<polygon points="590,900 1010,900 960,860 640,860" fill="#d8c49c" opacity=".6"/>`);
+
+/* CITIZENS: one reusable function; types = commoner, woman, artisan, noble, priest, warrior, child */
+function person(x,y,k,t,flip,walk){const sk=pick(SK),hair='#1c1210',k2=t==='child'?.62:1;let b='',torso=sk,head='';
+ const legs=`<line class="l1" x1="-2.5" y1="-27" x2="-3" y2="-1" stroke="${sk}" stroke-width="4.2" stroke-linecap="round"/><line class="l2" x1="2.5" y1="-27" x2="3" y2="-1" stroke="${sk}" stroke-width="4.2" stroke-linecap="round"/><rect x="-6" y="-2" width="5" height="2" fill="#6a4a30"/><rect x="1" y="-2" width="5" height="2" fill="#6a4a30"/>`;
+ const arms=`<line x1="-6" y1="-46" x2="-8" y2="-30" stroke="${sk}" stroke-width="3.2" stroke-linecap="round"/><line x1="6" y1="-46" x2="8" y2="-30" stroke="${sk}" stroke-width="3.2" stroke-linecap="round"/>`;
+ const body=`<path d="M-6 -47 L6 -47 L4.5 -27 L-4.5 -27Z" fill="${torso}"/>`;
+ const cloth=(c,c2)=>`<polygon points="-5,-28 5,-28 3.5,-17 -3.5,-17" fill="${c}"/><polygon points="-6,-47 6,-47 6,-39 -6,-30" fill="${c2||c}"/>`;
+ const skirt=(c)=>`<polygon points="-5,-31 5,-31 7.5,-5 -7.5,-5" fill="${c}"/><rect x="-6.4" y="-12" width="12.8" height="2.4" fill="${PAL.ochre}"/>`;
+ const hd=`<circle cx="0" cy="-53" r="4.4" fill="${sk}"/><path d="M-4.6 -53 Q0 -62 4.6 -53 L4.6 -55 Q0 -61 -4.6 -55Z" fill="${hair}"/>`;
+ if(t==='commoner')b=body+cloth(PAL.cotton,PAL.cotton)+hd;
+ else if(t==='woman'||t==='child')b=body+`<path d="M-6 -47 L6 -47 L5 -31 L-5 -31Z" fill="${pick([PAL.cotton,'#d9b87a'])}"/><rect x="-5" y="-42" width="10" height="2" fill="${PAL.madder}"/>`+skirt(pick([PAL.indigo,PAL.madder,PAL.turq]))+hd+`<path d="M-3 -52 Q-6 -40 -4 -34" stroke="${hair}" stroke-width="2.4" fill="none"/>`;
+ else if(t==='artisan')b=body+cloth(PAL.ochre,PAL.cotton)+hd+`<rect x="-9" y="-46" width="5" height="14" fill="#8a5a30"/>`;
+ else if(t==='noble')b=body+cloth(PAL.cotton,PAL.turq)+`<path d="M-6 -47 L6 -47 L9 -26 L-9 -26 L-6 -38Z" fill="${PAL.turq}" opacity=".9"/><circle cx="0" cy="-46" r="4.5" fill="none" stroke="#e0b030" stroke-width="1.6"/>`+hd+`<path d="M-4 -58 Q-6 -70 -2 -66 Q0 -74 2 -66 Q6 -70 4 -58Z" fill="#2fb08a"/><circle cx="-4.6" cy="-53" r="1.4" fill="#e0b030"/>`;
+ else if(t==='priest')b=`<path d="M-6 -47 L6 -47 L8 -6 L-8 -6Z" fill="${PAL.char}"/><rect x="-1" y="-47" width="2" height="40" fill="${PAL.madder}"/>`+`<circle cx="0" cy="-53" r="4.4" fill="#3a2a22"/><path d="M-4.8 -53 Q0 -62 4.8 -53 L4 -40 L-4 -40Z" fill="${hair}"/>`+`<circle cx="11" cy="-28" r="3" fill="#6a4a30"/><circle class="smoke" cx="11" cy="-33" r="2" fill="#ddd"/>`;
+ else if(t==='warrior')b=`<path d="M-6.5 -47 L6.5 -47 L6 -28 L-6 -28Z" fill="${pick(['#c98a2b','#b8382a'])}"/><path d="M-6.5 -40 L6.5 -40" stroke="#6a3a1a" stroke-width="1"/>`+cloth(PAL.cotton,'none')+hd+`<path d="M-4 -58 Q-9 -76 -1 -68 Q0 -80 3 -68 Q9 -76 4 -58Z" fill="${pick(['#d83a2a','#2fb08a'])}"/><circle cx="-12" cy="-36" r="10" fill="#c98a2b" stroke="#6a3a1a" stroke-width="1.5"/><circle cx="-12" cy="-36" r="4" fill="#b8382a"/><line x1="12" y1="-62" x2="12" y2="-12" stroke="#4a3322" stroke-width="1.6"/><polygon points="10,-62 14,-62 12,-70" fill="#333"/>`;
+ return `<g transform="translate(${x} ${y})"><g ${walk?`class="walk" style="--dx:${flip*rr(60,160)*k}px;--t:${rr(14,26)}s"`:''}><g transform="scale(${k*k2*flip} ${k*k2})"><g class="bob" style="animation-delay:${-rr(0,.5)}s">${legs}${arms}${b}</g></g></g></g>`}
+const TY=['commoner','woman','artisan','noble','priest','warrior','child'];
+let pp='';
+for(let i=0;i<30;i++){const y=rr(655,890),k=(y-520)/230;pp+=person(rr(80,1520),y,k*.85+.25,pick(TY),R()<.5?1:-1,R()<.7)}
+pp+=person(800,642,.5,'priest',1,0)+person(770,640,.5,'warrior',1,0)+person(835,640,.5,'warrior',-1,0);
+for(let i=0;i<14;i++)pp+=person(rr(740,860),rr(645,700),rr(.5,.8),pick(TY),R()<.5?1:-1,1);
+add('ppl',pp);
+
+/* LIGHT + ATMOSPHERE */
+add('fx',[300,520,760,1000].map((x,i)=>`<polygon points="${x},0 ${x+90},0 ${x-200+i*40},900 ${x-420+i*40},900" fill="url(#ray)" opacity=".5" style="mix-blend-mode:screen"/>`).join('')+`<rect y="430" width="1600" height="470" fill="#ffb060" opacity=".07"/><rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#grain)" opacity=".5"/>`);
+
+/* Scene reacts to Build Hut: new house + new family appear (hook for future systems) */
+document.getElementById('hut').addEventListener('click',()=>{add('city',house(rr(200,1380),rr(628,642),rr(60,90),rr(40,55),true));add('ppl',person(rr(300,1300),rr(650,700),.7,pick(['commoner','woman','child']),1,1))});
+</script></body></html>
